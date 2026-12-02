@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <string>
 #include <map>
+#include <algorithm>
 
 int main() {
     uint32_t prev = 0;
@@ -17,6 +18,17 @@ int main() {
 
     std::string path;
     std::cin >> path;
+
+    std::sort(path.begin(), path.end(), [&waypoints](const char a, const char b) { 
+        uint16_t value_a = waypoints.at(a);
+        uint16_t value_b = waypoints.at(b);
+
+        if(value_a == 0) {value_a = 6;}
+        if(value_b == 0) {value_b = 6;};
+
+        return value_a > value_b;
+    }
+    );
 
     for(char c: path) {
         if (waypoints[c] > prev) {
@@ -34,3 +46,5 @@ int main() {
     std::cout<<count<<std::endl;
     return 0;
 }
+
+//sort list by waypoints[c] value. the higher, the earlier it comes
