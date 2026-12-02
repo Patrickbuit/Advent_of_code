@@ -3,8 +3,6 @@
 #include <string>
 #include <map>
 
-
-
 int main() {
     uint32_t prev = 0;
     uint32_t count = 0;
@@ -36,7 +34,3 @@ int main() {
     std::cout<<count<<std::endl;
     return 0;
 }
-
-// Check if the next color's value is higher than yours
-// If higher, next color - your colour = steps
-// Else, max number - your number + next colour = steps
